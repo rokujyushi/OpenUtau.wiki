@@ -1,15 +1,90 @@
-<html>
-<body>
-<!--StartFragment--><h2 dir="ltr">OpenUtau-for-NEUTRINO Installation Guide</h2><h3 dir="ltr">1. Requirements</h3><div dir="ltr" class="overflow-x-auto" style="">  
+## OpenUtau-for-NEUTRINO Installation Guide
 
-| File | Where to Get |  
-| -- | -- |  
-OpenUtau-win-x64.zip | This release (Main editor / No installer required)
-NEUTRINO_Singer.zip | This release (A set of singer files for OpenUtau. Model files are not included)
-NEUTRINO – Tau v3.2.2, Muon v2.7.0 (Windows (Tuning Support Tool Bundled Version)) / Model files | NEUTRINO Official Website
-<img width="1155" height="114" alt="image" src="https://github.com/user-attachments/assets/fd1f4724-deb9-430e-b399-3ba37c9abc73" />
+### 1. Requirements
 
+#### Windows Version
 
-</div><p dir="ltr"><strong>If you use multiple versions together, do not use the name <code data-epitaxy-inline-code="">NEUTRINO</code>.</strong> If <code data-epitaxy-inline-code="">Dependencies\NEUTRINO</code> exists, it will always take priority, and <code data-epitaxy-inline-code="">_v3</code> / <code data-epitaxy-inline-code="">_v27</code> will not be referenced.</p><p dir="ltr">Even if you install multiple versions, <strong>only one version can run smoothly at the same time</strong>. Please restart the editor after switching.</p><blockquote dir="ltr" style=""><p dir="ltr">v2.7-series Muon can only be used with the final version of v2.7.</p></blockquote><h3 dir="ltr">4. Installing Singers</h3><p dir="ltr"><strong>There are 3 steps.</strong></p><ol dir="ltr" start="1"><li style="">Drag and drop <code data-epitaxy-inline-code="">NEUTRINO_Singer.zip</code> into the OpenUtau window to install it. This contains the set of files required for OpenUtau to recognize them as singers (<code data-epitaxy-inline-code="">character.yaml</code>, <code data-epitaxy-inline-code="">info.toml</code>, etc.).</li><li style=""><strong>Download the model files from the official NEUTRINO website and add them to the singer folder.</strong> Copy the contents of <code data-epitaxy-inline-code="">model\<SingerName>\</code> from official NEUTRINO directly into <code data-epitaxy-inline-code="">Singers\<SingerName>\</code>. Since OpenUtau passes the singer folder directly to NEUTRINO as the model directory, synthesis will not work even if the singer is displayed if the model is missing. When using NSF with the v2.7 series, <code data-epitaxy-inline-code="">vs.bin</code> / <code data-epitaxy-inline-code="">va.bin</code> / <code data-epitaxy-inline-code="">ve.bin</code> are required directly under the singer folder.</li><li style=""><strong>Overwrite the table file (Recommended)</strong> — <code data-epitaxy-inline-code="">NEUTRINO_Singer.zip</code> contains a table file that supports Romaji input. Overwrite <code data-epitaxy-inline-code="">Dependencies\NEUTRINO*\settings\dic\japanese.utf_8.table</code> with this. Lyric reading references this table, so Romaji input will not work unless you overwrite it.</li></ol><p dir="ltr">The NEUTRINO version to be used is determined by the <code data-epitaxy-inline-code="">version</code> in <code data-epitaxy-inline-code="">info.toml</code> on the singer side (<code data-epitaxy-inline-code="">v2.7…</code> → <code data-epitaxy-inline-code="">NEUTRINO_v27</code>, <code data-epitaxy-inline-code="">v3…</code> (excluding <code data-epitaxy-inline-code="">v3.1</code>) → <code data-epitaxy-inline-code="">NEUTRINO_v3</code>).</p><h3 dir="ltr">5. Rendering Speed</h3><p dir="ltr">Although it works, you may not be satisfied with the speed as it is. <strong>Using the NEUTRINO server is recommended.</strong></p><ul dir="ltr"><li style=""><strong>Windows</strong> — If <code data-epitaxy-inline-code="">bin\neutrino_client.exe</code> exists in the NEUTRINO folder, it will automatically operate in server mode (OpenUtau automatically launches <code data-epitaxy-inline-code="">neutrino_server.exe</code>). No special setup is required.</li><li style=""><strong>macOS / Linux</strong> — Since the NEUTRINO server is not provided, rendering will be slower than on Windows. However, it has been confirmed that practical speeds can be achieved on an M4 Mac mini.</li></ul><p dir="ltr">Technical limitations:</p><ul dir="ltr"><li style="">The NEUTRINO server <strong>does not support running multiple instances simultaneously on different ports.</strong></li><li style=""><strong>If you render multiple singers at the same time, the model reloads for each singer, which slows down the speed even in server mode.</strong> In this case, manually control which tracks to render by using options like "Do not render muted tracks" in the settings.</li></ul><h3 dir="ltr">6. Additional Notes</h3><ul dir="ltr"><li style="">Although <code data-epitaxy-inline-code="">Failed to read oudep.yaml in ...\Dependencies\NEUTRINO_v3</code> appears in the log, it simply means there is no dependency package manifest in the manually placed folder, and it does not affect operation.</li><li style="">If you find any bugs while using it, feel free to report them.</li></ul><hr style=""><p dir="ltr"></p><!--EndFragment-->
-</body>
-</html>
+| File | Where to Get |
+| --- | --- |
+| `OpenUtau-win-x64.zip` | This release (Main editor / No installer needed) |
+| `NEUTRINO_Singer.zip` | [This release](https://github.com/rokujyushi/OpenUtau/releases/tag/999.999.999.999.999) (A set of singer files for OpenUtau. Model files are not included) |
+| NEUTRINO – Tau v3.2.2 / Muon v2.7.0 (Windows / Bundle with pitch tuning support tool) & Model files | [NEUTRINO Official Website](https://studio-neutrino.com/downloads/) |
+
+![Download for Windows](https://github.com/user-attachments/assets/fd1f4724-deb9-430e-b399-3ba37c9abc73)
+
+#### Mac Version
+
+| File | Where to Get |
+| --- | --- |
+| `OpenUtau-osx-arm64.dmg` / `OpenUtau-osx-x64.dmg` | This release (Main editor) |
+| `NEUTRINO_Singer.zip` | [This release](https://github.com/rokujyushi/OpenUtau/releases/tag/999.999.999.999.999) (A set of singer files for OpenUtau. Model files are not included) |
+| NEUTRINO – Tau v3.2.2 / Muon v2.7.0 & Model files | [NEUTRINO Official Website](https://studio-neutrino.com/downloads/) |
+
+![Download for Mac](https://github.com/user-attachments/assets/28aa37d2-5614-4660-9af4-495429c654dc)
+
+### 2. Extracting the Main Application
+
+Windows — Extract the ZIP file to any location you prefer, and launch `OpenUtau-for-NEUTRINO.exe`. It runs portably, and all settings, singers, and dependencies are saved in the same folder as the exe. The executable name, app ID, and save location are separated from the official version of OpenUtau, so they will not conflict even if installed at the same time.
+
+> Avoid extracting under `C:\Program Files` (settings cannot be saved without write permissions).
+
+Mac — Open the DMG file and copy `OpenUtau-for-NEUTRINO.app` to your Applications folder.
+
+> If a message stating "The app is damaged" appears, run `xattr -rc /Applications/OpenUtau-for-NEUTRINO.app` in Terminal and open it again.
+
+### 3. Placing NEUTRINO
+
+Place the **entire NEUTRINO folder** (keeping `bin` and `settings` intact) inside the `Dependencies` folder.
+
+```
+OpenUtau-for-NEUTRINO/
+├── OpenUtau-for-NEUTRINO.exe
+├── Dependencies/
+│   ├── NEUTRINO_v3/          ← v3 series (Rename the folder)
+│   │   ├── bin/
+│   │   └── settings/dic/     ← Storage location for table files
+│   └── NEUTRINO_v27/         ← v2.7 series (Rename the folder)
+└── Singers/
+    └── <Singer_Name>/        ← Singer files + Model files
+```
+
+There are 3 ways to name the folders.
+
+| Folder Name | Behavior |
+| --- | --- |
+| `NEUTRINO` | **This will always be used, ignoring the singer's version detection.** If you only use one version, this is fine |
+| `NEUTRINO_v3` | Used when loading a v3 series singer |
+| `NEUTRINO_v27` | Used when loading a v2.7 series singer |
+
+**If you use multiple versions together, do not use the name `NEUTRINO`.** If `Dependencies\NEUTRINO` exists, it will always take priority, and `_v3` / `_v27` will not be referenced.
+
+Even if you install multiple versions, **only one version can run comfortably at the same time.** Please restart the editor when switching versions.
+
+> Muon for v2.7 series can only be used with the final version of v2.7.
+
+### 4. Installing Singers
+
+**There are 3 steps.**
+
+1. Extract `NEUTRINO_Singer.zip`, take out the necessary voicebank folders, and install them into the Singer folder or a folder added by the user. What is included here is a set of files necessary for OpenUtau to recognize them as singers (such as `character.yaml`).
+2. **Download the model files from official NEUTRINO and add them to the singer folder.** Copy the contents inside official NEUTRINO's `model\<Singer_Name>\` directly under `Singers\<Singer_Name>\`. OpenUtau passes the singer folder as-is to NEUTRINO as the model directory, so if there are no models, synthesis will not work even if the singer is displayed. When using NSF in the v2.7 series, `vs.bin`, `va.bin`, and `ve.bin` are required directly under the singer folder.
+3. **Overwrite the table file (Recommended)** — `NEUTRINO_Singer.zip` contains a table file that supports Romaji input. Overwrite `Dependencies\NEUTRINO*\settings\dic\japanese.utf_8.table` with this file. Reading of lyrics references this table, so Romaji input will not work unless overwritten.
+
+The NEUTRINO version to use is determined by `version` in the singer's `info.toml` (`v2.7…` → `NEUTRINO_v27`, `v3…` (excluding `v3.1`) → `NEUTRINO_v3`).
+
+### 5. Regarding Rendering Speed
+
+It will function, but you may not be satisfied with the speed as-is. **Using the NEUTRINO server is recommended.**
+
+- Windows — If `bin\neutrino_client.exe` exists in the NEUTRINO folder, it automatically operates in server mode (`neutrino_server.exe` will be automatically launched by OpenUtau). No special settings are required.
+- macOS / Linux — Rendering will be slower than Windows because the NEUTRINO server is not provided. However, practical rendering speed has been confirmed on an M4 Mac mini.
+
+Technical limitations:
+
+- The NEUTRINO server **does not support launching multiple instances simultaneously on different ports.**
+- **If you render multiple singers at the same time, model reloading occurs for each singer, slowing down the speed even in server mode.** In this case, manually control which tracks to render by using settings like "Do not render muted tracks".
+
+### 6. Supplementary Notes
+
+- A log message `Failed to read oudep.yaml in ...\Dependencies\NEUTRINO_v3` may appear, but this simply means there is no dependency package manifest (oudep.yaml) in the manually placed folder, and it does not affect operation. If it bothers you, add the bundled `NEUTRINO_v27\oudep.yaml` and `NEUTRINO_v3\oudep.yaml` files to the folders.
+- If you find any bugs during use, feel free to report them.
